@@ -30,7 +30,6 @@ http.get<Params, RequestBodyType, ResponseBodyType, Path>(path, resolver)
 | `Params`           | `object` | Request path parameters. Narrows the `params` response resolver argument type.                           |
 | `RequestBodyType`  | `object` | Request body type. Narrows the `request.json()` return type.                                             |
 | `ResponseBodyType` | `object` | Response body type. Narrows the `HttpResponse.text()` and `HttpResponse.json()` response body type.      |
-| `Path`             | `string` | Request path. Narrows the `path` argument on the request handler.                                        |
 
 ```ts
 import { http, HttpResponse } from 'msw/http'
@@ -51,8 +50,7 @@ type AddCommentResponseBody = {
 http.post<
   AddCommentParams,
   AddCommentRequestBody,
-  AddCommentResponseBody,
-  '/post/:postId'
+  AddCommentResponseBody
 >('/post/:postId', async ({ params, request }) => {
   // Request path parameters are narrowed to the
   // provided "AddCommentParams" type.
