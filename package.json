@@ -43,7 +43,7 @@
     "autoprefixer": "^10.4.20",
     "fastify": "^5.12.5",
     "feed": "^6.0.0",
-    "hono": "^4.13.11",
+    "hono": "^4.13.26",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.3",
     "twoslash": "0.2.12",
