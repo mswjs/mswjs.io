@@ -51,14 +51,14 @@ client.send({ data: 'hello world' })
 
 // Send a custom "greeting" event.
 client.send({
-	event: 'greeting'
+	event: 'greeting',
   data: 'Hello, John!',
 })
 
 // Send an event with a custom ID.
 client.send({
 	id: 'abc-123',
-	event: 'greeting'
+	event: 'greeting',
   data: 'Hello, John!',
 })
 ```
