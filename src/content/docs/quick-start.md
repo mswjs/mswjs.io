@@ -94,11 +94,13 @@ afterEach(() => server.resetHandlers())
 afterAll(() => server.close())
 ```
 
-```ts [vitest.config.ts] {4}
+```ts [vitest.config.ts] {5}
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  setupFiles: ['./vitest.setup.ts']
+  test: {
+    setupFiles: ['./vitest.setup.ts'],
+  },
 })
 ```
 

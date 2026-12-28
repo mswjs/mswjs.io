@@ -46,7 +46,7 @@ const worker = setupWorker()
 worker.start({
   onUnhandledFrame({ frame, defaults }) {
     // Only HTTP frames represent requests.
-    if (!(frame.protocol instanceof HttpNetworkFrame)) {
+    if (!(frame instanceof HttpNetworkFrame)) {
       return defaults.warn()
     }
 

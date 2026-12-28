@@ -269,12 +269,14 @@ api.subscription('OnCommentAdded', ({ subscription }) => {
 
 Uses the given `Iterable` or `AsyncIterable` as the source of data for this subscription. Every value yielded by the source is published to the subscription as the `data` of the payload.
 
-```js {2-5}
+```js {2-7}
 api.subscription('OnCommentAdded', ({ subscription }) => {
-  subscription.from(async function* () {
-    yield { commentAdded: { text: 'First' } }
-    yield { commentAdded: { text: 'Second' } }
-  })
+  subscription.from(
+    (async function* () {
+      yield { commentAdded: { text: 'First' } }
+      yield { commentAdded: { text: 'Second' } }
+    })(),
+  )
 })
 ```
 

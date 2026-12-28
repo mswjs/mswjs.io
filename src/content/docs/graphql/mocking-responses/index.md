@@ -15,19 +15,21 @@ When handling operations, GraphQL clients expect a JSON response of a predefined
 
 Use the `HttpResponse.json()` shorthand to respond to an intercepted GraphQL operation.
 
-```ts {13-20} /HttpResponse/1 /HttpResponse.json/
+```ts {15-22} /HttpResponse/1 /HttpResponse.json/
 import { HttpResponse } from 'msw/http'
 import { graphql } from 'msw/graphql'
 
 const api = graphql.link('https://api.example.com/graphql')
 
-type User = {
-  id: string
-  name: string
+type GetUserQuery = {
+  user: {
+    id: string
+    name: string
+  }
 }
 
 export const handlers = [
-  api.query<User, { id: string }>('GetUser', ({ variables }) => {
+  api.query<GetUserQuery, { id: string }>('GetUser', ({ variables }) => {
     return HttpResponse.json({
       data: {
         user: {

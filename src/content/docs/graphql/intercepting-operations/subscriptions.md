@@ -106,7 +106,7 @@ api.subscription<OnCommentAddedQuery>('OnCommentAdded', ({ subscription }) => {
 
 You can provide any iterable, including `AsyncIterable`, as the source of data to automatically publish to the intercepted subscription using the `subscription.from()`. Any data yielded by an iterable is translated to `subscription.publish()` automatically.
 
-```ts {8-11}
+```ts {8-13}
 import { graphql } from 'msw/graphql'
 import { delay } from 'msw/utils/delay'
 
@@ -114,10 +114,12 @@ const api = graphql.link('https://api.example.com/graphql')
 
 export const handlers = [
   api.subscription('OnCommentAdded', ({ subscription }) => {
-    subscription.from(async function* () {
-      yield { commentAdded: { text: 'First' } }
-      yield { commentAdded: { text: 'Second' } }
-    })
+    subscription.from(
+      (async function* () {
+        yield { commentAdded: { text: 'First' } }
+        yield { commentAdded: { text: 'Second' } }
+      })(),
+    )
   }),
 ]
 ```
