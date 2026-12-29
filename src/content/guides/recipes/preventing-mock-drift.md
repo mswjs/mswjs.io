@@ -14,6 +14,8 @@ It's recommended to rely on a specification file that both backend and frontend 
 
 If you have an OpenAPI specification file, consider using [`@msw/source`](/ecosystem/source/) to generate request handlers from your specifications. A number of community-driven packages are also available, like [`msw-auto-mock`](https://github.com/zoubingwu/msw-auto-mock).
 
+If you write your handlers by hand, you can check them against the specification instead. For example, [`openapi-matchers`](https://github.com/josunghoon53/openapi-matchers) validates every mocked response during your Vitest or Jest run and fails the test that received a response the specification doesn't allow.
+
 ### GraphQL schema
 
 In the case of a GraphQL server, consider using [GraphQL Code Generator](https://www.the-guild.dev/graphql/codegen) and its [`typescript-msw`](https://www.the-guild.dev/graphql/codegen/plugins/typescript/typescript-msw) plugin to automatically create request handlers from your GraphQL queries.
